@@ -188,3 +188,19 @@ async def test_update_user_progress():
         assert "section-2" in completed
         assert "section-3" in completed
         assert len(completed) == 3
+
+
+
+
+@pytest.mark.asyncio
+async def test_search_lessons_empty_query(client: AsyncClient):
+    """Test searching lessons with empty query returns empty results."""
+    from app.services.lesson_service import LessonService
+    async with TestingSessionLocal() as db:
+        await LessonService.seed_lessons(db)
+
+    response = await client.get("/api/lessons/search?q=")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["results"] == []
+    assert data["total"] == 0
