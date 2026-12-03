@@ -388,6 +388,30 @@ class LessonService:
         return result.scalar_one_or_none()
 
     @staticmethod
+    async def export_template_for_offline(
+        db: AsyncSession, lesson_id: str, template_id: str
+    ) -> Optional[dict]:
+        """Export template content for offline copy-paste use.
+        
+        Returns a dict with the template content and metadata
+        suitable for offline use or copy-paste extraction.
+        """
+        template = await LessonService.get_template_content(db, lesson_id, template_id)
+        if template is None:
+            return None
+        
+        return {
+            'template_id': template.id,
+            'title': template.title,
+            'filename': template.filename,
+            'content': template.content,
+            'section_id': template.section_id,
+            'lesson_id': lesson_id,
+            'exported_at': datetime.now(timezone.utc).isoformat(),
+        }
+
+
+    @staticmethod
     async def update_user_progress(
         db: AsyncSession,
         user_id: str,

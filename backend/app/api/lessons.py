@@ -124,3 +124,20 @@ async def get_lesson(lesson_id: str, db: AsyncSession = Depends(get_db)):
         estimated_minutes=lesson.estimated_minutes,
         sections=sections,
     )
+
+
+@router.get("/{lesson_id}/template-export")
+async def export_template(
+    lesson_id: str,
+    template_id: str = Query(...),
+    db: AsyncSession = Depends(get_db),
+):
+    """Export template content for offline copy-paste use.
+
+    Returns template content and metadata suitable for offline use
+    or copy-paste extraction.
+    """
+    result = await LessonService.export_template_for_offline(db, lesson_id, template_id)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Template not found")
+    return result
