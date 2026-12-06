@@ -204,3 +204,46 @@ async def test_search_lessons_empty_query(client: AsyncClient):
     data = response.json()
     assert data["results"] == []
     assert data["total"] == 0
+
+@pytest.mark.asyncio
+async def test_get_user_progress():
+    """Test getting user progress tracking for a lesson."""
+    from app.services.lesson_service import LessonService
+    from app.models import UserProgress
+    
+    async with TestingSessionLocal() as db:
+        # First seed lessons to have a lesson_id
+        await LessonService.seed_lessons(db)
+        
+        # Get a lesson ID from the seeded lessons
+        result = await db.execute(select(Lesson))
+        lessons = result.scalars().all()
+        lesson = lessons[0]
+        
+        # Test: Get progress when no progress exists yet
+        progress = await LessonService.get_user_progress(
+            db=db,
+            user_id="user-456",
+            lesson_id=lesson.id,
+        )
+        assert progress is None
+        
+        # Test: Create progress and then retrieve it
+        await LessonService.update_user_progress(
+            db=db,
+            user_id="user-456",
+            lesson_id=lesson.id,
+            completed_section_ids=["section-1", "section-2"],
+        )
+        
+        progress = await LessonService.get_user_progress(
+            db=db,
+            user_id="user-456",
+            lesson_id=lesson.id,
+        )
+        assert progress is not None
+        assert progress.user_id == "user-456"
+        assert progress.lesson_id == lesson.id
+        completed = json.loads(progress.completed_sections)
+        assert "section-1" in completed
+        assert "section-2" in completed
