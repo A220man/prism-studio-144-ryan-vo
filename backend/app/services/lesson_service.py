@@ -459,3 +459,30 @@ class LessonService:
         await db.commit()
         await db.refresh(progress)
         return progress
+
+
+    @staticmethod
+    async def get_user_progress(
+        db: AsyncSession,
+        user_id: str,
+        lesson_id: str,
+    ) -> Optional[UserProgress]:
+        """Get user progress tracking for a lesson.
+        
+        Retrieves the progress record for a user lesson, or returns None
+        if no progress has been recorded yet.
+        
+        Args:
+            db: Database session
+            user_id: User identifier
+            lesson_id: Lesson identifier
+            
+        Returns:
+            The UserProgress object if found, None otherwise
+        """
+        result = await db.execute(
+            select(UserProgress).where(
+                UserProgress.user_id == user_id, UserProgress.lesson_id == lesson_id
+            )
+        )
+        return result.scalar_one_or_none()

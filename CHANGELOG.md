@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.10.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.9.1 — work-in-progress checkpoint
+
+### Added
+- `LessonService.get_user_progress()` method for retrieving user progress tracking
+- `test_get_user_progress` test verifying progress retrieval and creation
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.9.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -9,6 +21,12 @@ Partial code published for continued development. Known issues: STATUS.md.
 Partial code published for continued development. Known issues: STATUS.md.
 
 ## 1.7.0 — work-in-progress checkpoint
+
+### Added
+- `LessonService.update_user_progress()` method for deterministic lesson progression tracking
+- `test_update_user_progress` test verifying progress creation and merge behavior
+
+Partial code published for continued development. Known issues: STATUS.md.
 
 Partial code published for continued development. Known issues: STATUS.md.
 
