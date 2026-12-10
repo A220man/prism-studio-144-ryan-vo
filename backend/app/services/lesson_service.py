@@ -383,7 +383,7 @@ class LessonService:
                 .join(Section, Template.section_id == Section.id)
                 .join(Lesson, Section.lesson_id == Lesson.id)
                 .where(Lesson.id == lesson_id, Template.id == template_id)
-                .options(selectinload(Template.section), selectinload(Template.section.lesson))
+                .options(selectinload(Template.section))
         )
         return result.scalar_one_or_none()
 

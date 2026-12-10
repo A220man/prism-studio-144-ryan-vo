@@ -247,3 +247,38 @@ async def test_get_user_progress():
         completed = json.loads(progress.completed_sections)
         assert "section-1" in completed
         assert "section-2" in completed
+
+@pytest.mark.asyncio
+async def test_export_template_for_offline(client: AsyncClient):
+    """Test exporting template content for offline copy-paste use.
+    
+    Verifies that templates can be exported with their content and metadata
+    for offline use or copy-paste extraction.
+    """
+    from app.services.lesson_service import LessonService
+    async with TestingSessionLocal() as db:
+        await LessonService.seed_lessons(db)
+
+    # Export the .claude.json template from CLI Basics lesson
+    response = await client.get("/api/lessons/cli-basics/template-export?template_id=tmpl-claude-json")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["template_id"] == "tmpl-claude-json"
+    assert data["title"] == "Basic .claude.json"
+    assert "content" in data
+    assert data["filename"] == ".claude.json"
+    assert "lesson_id" in data
+    assert "exported_at" in data
+
+
+@pytest.mark.asyncio
+async def test_export_nonexistent_template(client: AsyncClient):
+    """Test exporting a template that doesn't exist returns 404."""
+    from app.services.lesson_service import LessonService
+    async with TestingSessionLocal() as db:
+        await LessonService.seed_lessons(db)
+
+    response = await client.get("/api/lessons/cli-basics/template-export?template_id=nonexistent-template")
+    assert response.status_code == 404
+    data = response.json()
+    assert "Template not found" in data["detail"]
