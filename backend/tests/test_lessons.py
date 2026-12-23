@@ -271,7 +271,30 @@ async def test_export_template_for_offline(client: AsyncClient):
     assert "exported_at" in data
 
 
+
+
+
 @pytest.mark.asyncio
+@pytest.mark.asyncio
+async def test_search_lessons_whitespace_query(client: AsyncClient):
+    """Test searching lessons with whitespace-only query returns empty results."""
+    from app.services.lesson_service import LessonService
+    async with TestingSessionLocal() as db:
+        await LessonService.seed_lessons(db)
+
+    # Test with whitespace-only query
+    response = await client.get('/api/lessons/search?q=%20%20')
+    assert response.status_code == 200
+    data = response.json()
+    assert data['results'] == []
+    assert data['total'] == 0
+
+    # Test with leading/trailing whitespace around search term
+    response = await client.get('/api/lessons/search?q=%20cli%20')
+    assert response.status_code == 200
+    data = response.json()
+    assert len(data['results']) >= 1
+    assert any('cli' in r['title'].lower() for r in data['results'])
 async def test_export_nonexistent_template(client: AsyncClient):
     """Test exporting a template that doesn't exist returns 404."""
     from app.services.lesson_service import LessonService
