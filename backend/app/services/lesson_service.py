@@ -72,8 +72,8 @@ class LessonService:
 
     @staticmethod
     async def search_lessons(db: AsyncSession, q: str, limit: int = 10) -> list[Lesson]:
-        # Strip whitespace and handle empty search query
-        q = q.strip() if q else q
+        # Strip whitespace and handle empty/search query
+        q = (q or '').strip()
         if not q:
             return []
         search_term = f"%{q.lower()}%"
