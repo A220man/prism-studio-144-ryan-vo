@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-auth-oidc
+lesson-engine
 
 ## Roadmap
 
@@ -40,7 +40,7 @@ Tests: `backend/tests/test_auth.py`
 
 ### lesson-engine — Claude Code Lesson Engine (Core Domain)
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Lessons stored in SQLite with sections, examples, templates

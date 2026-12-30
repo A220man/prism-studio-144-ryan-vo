@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_feature": "auth-oidc",
+  "current_feature": "lesson-engine",
   "features": [
     {
       "id": "project-skeleton",
@@ -79,7 +79,7 @@
     {
       "id": "lesson-engine",
       "title": "Claude Code Lesson Engine (Core Domain)",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Lessons stored in SQLite with sections, examples, templates",
         "API: list lessons, get lesson detail, search lessons",
